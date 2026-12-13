@@ -1,13 +1,14 @@
-import { Router } from "express";
-import { CategoryController } from "../controllers/category.controller";
+import { Router } from "express"
+import { CategoryController } from "../controllers/category.controller"
 
-export class RouteCategory {
+
+export class CategoryRoute {
 
     constructor(
         private readonly categoryController: CategoryController
     ) { }
 
-    get router(): void {
+    get router() {
         const router = Router()
 
         router.post("/", this.categoryController.create)
@@ -17,6 +18,6 @@ export class RouteCategory {
         router.get("/", this.categoryController.findAll)
 
 
-        return
+        return router;
     }
 }

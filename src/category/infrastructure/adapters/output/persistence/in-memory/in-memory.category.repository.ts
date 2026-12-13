@@ -9,7 +9,7 @@ import { CategoryId } from "../../../../../domain/value-objetcs/category-id";
 import { CategoryName } from "../../../../../domain/value-objetcs/category-name";
 
 
-export class inMemoryCategoryRepository implements CategoryRepositoryPort {
+export class InMemoryCategoryRepository implements CategoryRepositoryPort {
 
     private categories: Category[] = []
 

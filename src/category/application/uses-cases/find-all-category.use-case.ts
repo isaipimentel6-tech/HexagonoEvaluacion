@@ -2,9 +2,7 @@ import { PaginationRequest } from '../../../common/application/dtos/requests/pag
 import { PaginationCommand } from '../../../common/domain/commands/pagination.command';
 import { PaginationLimit } from '../../../common/domain/value-objects/pagination-limit';
 import { PaginationPage } from '../../../common/domain/value-objects/pagination-page';
-import { PaginationDto } from '../../../common/dtos/pagination.dto';
 import { CategoryRepositoryPort } from '../../domain/ports/output/category-repository.port';
-import { CategoryId } from '../../domain/value-objetcs/category-id';
 import { CategoryResponse } from "../dtos/response/category.response";
 
    

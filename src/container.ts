@@ -43,6 +43,14 @@ import { FindOneSupplierUseCase } from "./supplier/application/uses-cases/find-o
 import { FindAllSupplierUseCase } from "./supplier/application/uses-cases/find-all-supplier.use-case";
 import { SupplierController } from "./supplier/infrastructure/adapters/input/controllers/supplier.controller";
 import { SupplierRoute } from "./supplier/infrastructure/adapters/input/routes/supplier.route";
+import { InMemoryCategoryRepository } from "./category/infrastructure/adapters/output/persistence/in-memory/in-memory.category.repository";
+import { CreateCategoryUseCase } from "./category/application/uses-cases/create-category.use-case";
+import { UpdateCategoryUseCase } from "./category/application/uses-cases/update-category.use-case";
+import { FindAllCategoryUseCase } from "./category/application/uses-cases/find-all-category.use-case";
+import { FindOneCategoryByIdUseCase } from "./category/application/uses-cases/find-one-category-by-id.use-case";
+import { DeleteCategoryUseCase } from "./category/application/uses-cases/delete-category.use-case";
+import { CategoryController } from "./category/infrastructure/adapters/input/controllers/category.controller";
+import { CategoryRoute } from "./category/infrastructure/adapters/input/routes/category.route";
 
 const httpErrorHandler = new HttpErrorHandler();
 
@@ -51,6 +59,8 @@ const mongoUserRepository = new MongoUserRepository()
 const inMemoryCustomerRepository = new InMemoryCustomerRepository()
 const inMemoryEmployeeRepository = new InMemoryEmployeeRepository()
 const inMemorySupplierRepository = new InMemorySupplierRepository()
+const inMemoryCategoryRepository = new InMemoryCategoryRepository()
+
 
 
 const bcryptPasswordHasherAdapter = new BcryptPasswordHasherAdapter(envConfig.saltRound);
@@ -92,6 +102,14 @@ const deleteSupplierUseCase = new DeleteSupplierUseCase(inMemorySupplierReposito
 const findOneSupplierUseCase = new FindOneSupplierUseCase(inMemorySupplierRepository);
 const findAllSuppliersUseCase = new FindAllSupplierUseCase(inMemorySupplierRepository);
 
+
+
+//* Use Case (Category)
+const createCategoryUseCase = new CreateCategoryUseCase(inMemoryCategoryRepository);
+const updateCategoryUseCase = new UpdateCategoryUseCase(inMemoryCategoryRepository);
+const deleteCategoryUseCase = new DeleteCategoryUseCase(inMemoryCategoryRepository);
+const findOneCategoryByIdUseCase = new FindOneCategoryByIdUseCase(inMemoryCategoryRepository);
+const findAllCategorysUseCase = new FindAllCategoryUseCase(inMemoryCategoryRepository);
 
 
 //* Controllers (User)
@@ -143,6 +161,15 @@ const supplierController = new SupplierController(
 )
 
 
+//* Controllers (Category)
+const categoryController = new CategoryController(
+    createCategoryUseCase,
+    updateCategoryUseCase,
+    deleteCategoryUseCase,
+    findOneCategoryByIdUseCase,
+    findAllCategorysUseCase,
+)
+
 //* Routes (User)
 const userRoute = new UserRoute(userController);
 
@@ -161,7 +188,11 @@ const employeeRoute = new EmployeeRoute(employeeController);
 const supplierRoute = new SupplierRoute(supplierController);
 
 
-const factory = new FactoryRoute(userRoute, authRoute, customerRoute, employeeRoute, supplierRoute);
+//* Routes (Supplier)
+const categoryRoute = new CategoryRoute(categoryController);
+
+
+const factory = new FactoryRoute(userRoute, authRoute, customerRoute, employeeRoute, supplierRoute, categoryRoute);
 
 export const mongoConfig = new MongoConfig({
     uri: envConfig.mongoUri,
