@@ -16,6 +16,7 @@ export class AppServer {
         this.port = port;
     }
 
+    
     async start() {
         //* Middlewares
         this.app.use(express.json());
